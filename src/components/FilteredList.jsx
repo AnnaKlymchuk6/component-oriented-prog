@@ -1,8 +1,8 @@
 import { useState } from "react";
-import countries from "../data/countries";
 
-function FilteredList() {
+function FilteredList(props) {
     const [selectedRegion, setSelectedRegion] = useState("All");
+    const countries = props.countries;
 
     function handleRegionChange(event) {
         setSelectedRegion(event.target.value);

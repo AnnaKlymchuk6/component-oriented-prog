@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CountriesStatus from "./CountriesStatus";
 
 const COUNTRIES_URL = "https://flagdex.net/api/v1/countries.json";
 
@@ -30,15 +31,13 @@ function CountriesContainer() {
             });
     }, []);
 
-    if (loading) {
-        return <p>Loading countries...</p>;
-    }
-
-    if (error) {
-        return <p>{error}</p>;
-    }
-
-    return <p>Loaded {countries.length} countries</p>;
+    return (
+        <CountriesStatus
+            loading={loading}
+            error={error}
+            countries={countries}
+        />
+    );
 }
 
 export default CountriesContainer;

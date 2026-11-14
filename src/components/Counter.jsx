@@ -1,23 +1,39 @@
-import { useState } from "react";
+function Counter(props) {
+    function decrease() {
+        if (props.count > props.min) {
+            props.onChange(props.count - 1);
+        }
+    }
 
-function Counter(){
-    const [count, setCount] = useState(0);
+    function increase() {
+        if (props.count < props.max) {
+            props.onChange(props.count + 1);
+        }
+    }
 
-    return(
+    function reset() {
+        if (props.initialValue > props.max) {
+            props.onChange(props.max);
+        } else {
+            props.onChange(props.initialValue);
+        }
+    }
+
+    return (
         <div className="counter">
-            <h3>Counter</h3>
-            <p className="counter-value">{count}</p>
+            <h3>{props.title}</h3>
+            <p className="counter-value">{props.count}</p>
 
             <div className="counter-buttons">
-                <button onClick={() => setCount(count - 1)}>
+                <button onClick={decrease} disabled={props.count <= props.min}>
                     -
                 </button>
 
-                <button onClick={() => setCount(0)}>
+                <button onClick={reset}>
                     Reset
                 </button>
 
-                <button onClick={() => setCount(count + 1)}>
+                <button onClick={increase} disabled={props.count >= props.max}>
                     +
                 </button>
             </div>

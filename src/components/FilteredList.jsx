@@ -1,20 +1,17 @@
-import { useState } from "react";
-
 function FilteredList(props) {
-    const [selectedRegion, setSelectedRegion] = useState("All");
-    const countries = props.countries;
+    const regions = ["All"];
+
+    props.countries.forEach(function(country) {
+        if (regions.includes(country.region) === false) {
+            regions.push(country.region);
+        }
+    });
+
+    const visibleCountries = props.filteredCountries.slice(0, props.limit);
 
     function handleRegionChange(event) {
-        setSelectedRegion(event.target.value);
+        props.onRegionChange(event.target.value);
     }
-
-    const filteredCountries = countries.filter(function(country) {
-        if (selectedRegion === "All") {
-            return true;
-        }
-
-        return country.region === selectedRegion;
-    });
 
     return (
         <div className="filtered-list">
@@ -23,25 +20,31 @@ function FilteredList(props) {
             <label>
                 Filter by region:{" "}
                 <select
-                    value={selectedRegion}
+                    value={props.selectedRegion}
                     onChange={handleRegionChange}
                 >
-                    <option value="All">All</option>
-                    <option value="Europe">Europe</option>
-                    <option value="Asia">Asia</option>
-                    <option value="North America">North America</option>
-                    <option value="South America">South America</option>
+                    {regions.map(function(region) {
+                        return (
+                            <option key={region} value={region}>
+                                {region}
+                            </option>
+                        );
+                    })}
                 </select>
             </label>
 
             <div className="country-list">
-                {filteredCountries.map(function(country) {
-                    return (
-                        <p key={country.name}>
-                            {country.name}
-                        </p>
-                    );
-                })}
+                {visibleCountries.length === 0 ? (
+                    <p>No countries</p>
+                ) : (
+                    visibleCountries.map(function(country) {
+                        return (
+                            <p key={country.name}>
+                                {country.name}
+                            </p>
+                        );
+                    })
+                )}
             </div>
         </div>
     );

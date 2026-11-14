@@ -9,9 +9,33 @@ import countries from "./data/countries";
 function App() {
 
     const [isDark, setIsDark] = useState(false);
+    const [visibleCount, setVisibleCount] = useState(4);
+    const [selectedRegion, setSelectedRegion] = useState("All");
 
     function themeToggle(){
         setIsDark(!isDark);
+    }
+
+    function countriesInRegion(region) {
+        return countries.filter(function(country) {
+            if (region === "All") {
+                return true;
+            }
+
+            return country.region === region;
+        });
+    }
+
+    const filteredCountries = countriesInRegion(selectedRegion);
+
+    function handleRegionChange(region) {
+        setSelectedRegion(region);
+
+        const nextMax = countriesInRegion(region).length;
+
+        if (visibleCount > nextMax) {
+            setVisibleCount(nextMax);
+        }
     }
 
     return (
@@ -46,8 +70,21 @@ function App() {
                 </div>
 
                 <div className="widgets">
-                    <Counter />
-                    <FilteredList countries={countries} />
+                    <Counter
+                        title="Countries to show"
+                        count={visibleCount}
+                        initialValue={4}
+                        min={0}
+                        max={filteredCountries.length}
+                        onChange={setVisibleCount}
+                    />
+                    <FilteredList
+                        countries={countries}
+                        filteredCountries={filteredCountries}
+                        selectedRegion={selectedRegion}
+                        onRegionChange={handleRegionChange}
+                        limit={visibleCount}
+                    />
                 </div>
             </div>
         </div>

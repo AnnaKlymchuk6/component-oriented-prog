@@ -114,6 +114,15 @@ select:hover {
   border-color: var(--accent);
 }
 
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button:disabled:hover {
+  border-color: var(--border);
+}
+
 .country-list {
   margin-top: 12px;
 }

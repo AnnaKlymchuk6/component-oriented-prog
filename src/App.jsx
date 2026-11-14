@@ -4,6 +4,7 @@ import KpiCard from "./components/KpiCard";
 import Counter from "./components/Counter";
 import Toggle from "./components/Toggle";
 import FilteredList from "./components/FilteredList";
+import CountriesContainer from "./components/CountriesContainer";
 import countries from "./data/countries";
 
 function App() {
@@ -48,6 +49,8 @@ function App() {
                         onToggle={themeToggle}
                     />
                 </header>
+
+                <CountriesContainer />
 
                 <div className="kpi-container">
                     <KpiCard

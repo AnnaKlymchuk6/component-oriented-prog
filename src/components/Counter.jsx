@@ -1,14 +1,30 @@
 function Counter(props) {
     function decrease() {
-        if (props.count > props.min) {
-            props.onChange(props.count - 1);
+        if (props.count <= props.min) {
+            return;
         }
+
+        let next = props.count - props.step;
+
+        if (next < props.min) {
+            next = props.min;
+        }
+
+        props.onChange(next);
     }
 
     function increase() {
-        if (props.count < props.max) {
-            props.onChange(props.count + 1);
+        if (props.count >= props.max) {
+            return;
         }
+
+        let next = props.count + props.step;
+
+        if (next > props.max) {
+            next = props.max;
+        }
+
+        props.onChange(next);
     }
 
     function reset() {
@@ -26,7 +42,7 @@ function Counter(props) {
 
             <div className="counter-buttons">
                 <button onClick={decrease} disabled={props.count <= props.min}>
-                    -
+                    -{props.step}
                 </button>
 
                 <button onClick={reset}>
@@ -34,7 +50,7 @@ function Counter(props) {
                 </button>
 
                 <button onClick={increase} disabled={props.count >= props.max}>
-                    +
+                    +{props.step}
                 </button>
             </div>
         </div>

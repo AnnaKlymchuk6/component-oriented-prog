@@ -1,17 +1,19 @@
+import CountriesTable from "./CountriesTable";
+
 function CountriesStatus(props) {
     if (props.loading) {
-        return <p>Loading countries...</p>;
+        return <p className="status-message">Loading countries...</p>;
     }
 
     if (props.error) {
-        return <p>{props.error}</p>;
+        return <p className="status-message">{props.error}</p>;
     }
 
     if (props.countries.length === 0) {
-        return <p>No countries</p>;
+        return <p className="status-message">No countries</p>;
     }
 
-    return <p>Loaded {props.countries.length} countries</p>;
+    return <CountriesTable countries={props.countries} />;
 }
 
 export default CountriesStatus;

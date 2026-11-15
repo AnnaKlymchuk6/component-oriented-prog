@@ -7,8 +7,6 @@ function FilteredList(props) {
         }
     });
 
-    const visibleCountries = props.filteredCountries.slice(0, props.limit);
-
     function handleRegionChange(event) {
         props.onRegionChange(event.target.value);
     }
@@ -32,20 +30,6 @@ function FilteredList(props) {
                     })}
                 </select>
             </label>
-
-            <div className="country-list">
-                {visibleCountries.length === 0 ? (
-                    <p>No countries</p>
-                ) : (
-                    visibleCountries.map(function(country) {
-                        return (
-                            <p key={country.name}>
-                                {country.name}
-                            </p>
-                        );
-                    })
-                )}
-            </div>
         </div>
     );
 }

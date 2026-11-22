@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import KpiCard from "./KpiCard";
 import Counter from "./Counter";
 import FilteredList from "./FilteredList";
 import CountriesStatus from "./CountriesStatus";
@@ -46,6 +47,35 @@ function CountriesContainer() {
 
             return country.region === region;
         });
+    }
+
+    const regions = [];
+    let totalPopulation = 0;
+
+    countries.forEach(function (country) {
+        if (regions.includes(country.region) === false) {
+            regions.push(country.region);
+        }
+
+        if (country.population !== null) {
+            totalPopulation = totalPopulation + country.population;
+        }
+    });
+
+    let countryCountText = String(countries.length);
+    let populationText = totalPopulation.toLocaleString("en-US");
+    let regionCountText = String(regions.length);
+
+    if (loading) {
+        countryCountText = "...";
+        populationText = "...";
+        regionCountText = "...";
+    }
+
+    if (error) {
+        countryCountText = "—";
+        populationText = "—";
+        regionCountText = "—";
     }
 
     const filteredCountries = countriesInRegion(selectedRegion);
@@ -115,32 +145,49 @@ function CountriesContainer() {
 
     return (
         <>
-            <div className="widgets">
-                <Counter
-                    title="Countries to show"
-                    count={visibleCount}
-                    initialValue={filteredCountries.length}
-                    min={0}
-                    max={filteredCountries.length}
-                    step={10}
-                    onChange={setVisibleCount}
+            <div className="kpi-container">
+                <KpiCard
+                    title="Number of countries"
+                    value={countryCountText}
                 />
-                <FilteredList
-                    countries={countries}
-                    selectedRegion={selectedRegion}
-                    onRegionChange={handleRegionChange}
+                <KpiCard
+                    title="Total population"
+                    value={populationText}
+                />
+                <KpiCard
+                    title="Regions"
+                    value={regionCountText}
                 />
             </div>
 
-            <CountriesStatus
-                loading={loading}
-                error={error}
-                countries={visibleCountries}
-                sortField={sortField}
-                sortDirection={sortDirection}
-                onSortField={handleSortField}
-                onSortDirection={handleSortDirection}
-            />
+            <div className="dashboard">
+                <div className="widgets">
+                    <Counter
+                        title="Countries to show"
+                        count={visibleCount}
+                        initialValue={filteredCountries.length}
+                        min={0}
+                        max={filteredCountries.length}
+                        step={10}
+                        onChange={setVisibleCount}
+                    />
+                    <FilteredList
+                        countries={countries}
+                        selectedRegion={selectedRegion}
+                        onRegionChange={handleRegionChange}
+                    />
+                </div>
+
+                <CountriesStatus
+                    loading={loading}
+                    error={error}
+                    countries={visibleCountries}
+                    sortField={sortField}
+                    sortDirection={sortDirection}
+                    onSortField={handleSortField}
+                    onSortDirection={handleSortDirection}
+                />
+            </div>
         </>
     );
 }

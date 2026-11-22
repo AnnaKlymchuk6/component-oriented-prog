@@ -11,6 +11,8 @@ function CountriesContainer() {
     const [error, setError] = useState("");
     const [visibleCount, setVisibleCount] = useState(0);
     const [selectedRegion, setSelectedRegion] = useState("All");
+    const [sortField, setSortField] = useState("name");
+    const [sortDirection, setSortDirection] = useState("asc");
 
     useEffect(function () {
         fetch(COUNTRIES_URL)
@@ -47,7 +49,59 @@ function CountriesContainer() {
     }
 
     const filteredCountries = countriesInRegion(selectedRegion);
-    const visibleCountries = filteredCountries.slice(0, visibleCount);
+
+    const sortedCountries = filteredCountries.slice().sort(function (a, b) {
+        if (sortField === "name") {
+            if (a.name < b.name) {
+                if (sortDirection === "asc") {
+                    return -1;
+                }
+
+                return 1;
+            }
+
+            if (a.name > b.name) {
+                if (sortDirection === "asc") {
+                    return 1;
+                }
+
+                return -1;
+            }
+
+            return 0;
+        }
+
+        let populationA = a.population;
+        let populationB = b.population;
+
+        if (populationA === null) {
+            populationA = 0;
+        }
+
+        if (populationB === null) {
+            populationB = 0;
+        }
+
+        if (sortDirection === "asc") {
+            return populationA - populationB;
+        }
+
+        return populationB - populationA;
+    });
+
+    const visibleCountries = sortedCountries.slice(0, visibleCount);
+
+    function handleSortField(field) {
+        setSortField(field);
+    }
+
+    function handleSortDirection() {
+        if (sortDirection === "asc") {
+            setSortDirection("desc");
+        } else {
+            setSortDirection("asc");
+        }
+    }
 
     function handleRegionChange(region) {
         setSelectedRegion(region);
@@ -82,6 +136,10 @@ function CountriesContainer() {
                 loading={loading}
                 error={error}
                 countries={visibleCountries}
+                sortField={sortField}
+                sortDirection={sortDirection}
+                onSortField={handleSortField}
+                onSortDirection={handleSortDirection}
             />
         </>
     );

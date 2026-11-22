@@ -13,7 +13,15 @@ function CountriesStatus(props) {
         return <p className="status-message">No countries</p>;
     }
 
-    return <CountriesTable countries={props.countries} />;
+    return (
+        <CountriesTable
+            countries={props.countries}
+            sortField={props.sortField}
+            sortDirection={props.sortDirection}
+            onSortField={props.onSortField}
+            onSortDirection={props.onSortDirection}
+        />
+    );
 }
 
 export default CountriesStatus;

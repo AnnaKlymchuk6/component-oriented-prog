@@ -1,41 +1,61 @@
 function CountriesTable(props) {
+    function handleFieldChange(event) {
+        props.onSortField(event.target.value);
+    }
+
     return (
-        <div className="countries-table-wrap">
-            <table className="countries-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Capital</th>
-                        <th>Region</th>
-                        <th>Subregion</th>
-                        <th>Population</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {props.countries.map(function (country) {
-                        let capital = "—";
-                        let population = "—";
+        <div>
+            <div className="sort-controls">
+                <label>
+                    Sort by:{" "}
+                    <select value={props.sortField} onChange={handleFieldChange}>
+                        <option value="name">Name</option>
+                        <option value="population">Population</option>
+                    </select>
+                </label>
 
-                        if (country.capital.length > 0) {
-                            capital = country.capital[0];
-                        }
+                <button onClick={props.onSortDirection}>
+                    Direction: {props.sortDirection}
+                </button>
+            </div>
 
-                        if (country.population !== null) {
-                            population = country.population.toLocaleString("en-US");
-                        }
+            <div className="countries-table-wrap">
+                <table className="countries-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Capital</th>
+                            <th>Region</th>
+                            <th>Subregion</th>
+                            <th>Population</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {props.countries.map(function (country) {
+                            let capital = "—";
+                            let population = "—";
 
-                        return (
-                            <tr key={country.iso3}>
-                                <td>{country.name}</td>
-                                <td>{capital}</td>
-                                <td>{country.region}</td>
-                                <td>{country.subregion}</td>
-                                <td>{population}</td>
-                            </tr>
-                        );
-                    })}
-                </tbody>
-            </table>
+                            if (country.capital.length > 0) {
+                                capital = country.capital[0];
+                            }
+
+                            if (country.population !== null) {
+                                population = country.population.toLocaleString("en-US");
+                            }
+
+                            return (
+                                <tr key={country.iso3}>
+                                    <td>{country.name}</td>
+                                    <td>{capital}</td>
+                                    <td>{country.region}</td>
+                                    <td>{country.subregion}</td>
+                                    <td>{population}</td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }

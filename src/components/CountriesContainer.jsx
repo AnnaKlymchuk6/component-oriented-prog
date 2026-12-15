@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import KpiCard from "./KpiCard";
 import Counter from "./Counter";
-import FilteredList from "./FilteredList";
+import FilterForm from "./FilterForm";
 import CountriesStatus from "./CountriesStatus";
 
 const COUNTRIES_URL = "https://flagdex.net/api/v1/countries.json";
@@ -11,9 +12,20 @@ function CountriesContainer() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [visibleCount, setVisibleCount] = useState(0);
-    const [selectedRegion, setSelectedRegion] = useState("All");
     const [sortField, setSortField] = useState("name");
     const [sortDirection, setSortDirection] = useState("asc");
+
+    const { control, watch } = useForm({
+        defaultValues: {
+            search: "",
+            region: "All",
+            minPopulation: "",
+        },
+    });
+
+    const search = watch("search");
+    const region = watch("region");
+    const minPopulation = watch("minPopulation");
 
     useEffect(function () {
         fetch(COUNTRIES_URL)
@@ -30,7 +42,6 @@ function CountriesContainer() {
                 });
 
                 setCountries(members);
-                setVisibleCount(members.length);
                 setLoading(false);
             })
             .catch(function () {
@@ -38,16 +49,6 @@ function CountriesContainer() {
                 setLoading(false);
             });
     }, []);
-
-    function countriesInRegion(region) {
-        return countries.filter(function (country) {
-            if (region === "All") {
-                return true;
-            }
-
-            return country.region === region;
-        });
-    }
 
     const regions = [];
     let totalPopulation = 0;
@@ -62,23 +63,58 @@ function CountriesContainer() {
         }
     });
 
-    let countryCountText = String(countries.length);
-    let populationText = totalPopulation.toLocaleString("en-US");
-    let regionCountText = String(regions.length);
+    const kpiCards = [
+        {
+            title: "Number of countries",
+            value: String(countries.length),
+        },
+        {
+            title: "Total population",
+            value: totalPopulation.toLocaleString("en-US"),
+        },
+        {
+            title: "Regions",
+            value: String(regions.length),
+        },
+    ];
 
-    if (loading) {
-        countryCountText = "...";
-        populationText = "...";
-        regionCountText = "...";
+    function kpiValue(value) {
+        if (loading) {
+            return "...";
+        }
+
+        if (error) {
+            return "—";
+        }
+
+        return value;
     }
 
-    if (error) {
-        countryCountText = "—";
-        populationText = "—";
-        regionCountText = "—";
-    }
+    const filteredCountries = countries.filter(function (country) {
+        const query = search.trim().toLowerCase();
 
-    const filteredCountries = countriesInRegion(selectedRegion);
+        if (query !== "" && country.name.toLowerCase().includes(query) === false) {
+            return false;
+        }
+
+        if (region !== "All" && country.region !== region) {
+            return false;
+        }
+
+        if (minPopulation !== "") {
+            const min = Number(minPopulation);
+
+            if (country.population === null || country.population < min) {
+                return false;
+            }
+        }
+
+        return true;
+    });
+
+    useEffect(function () {
+        setVisibleCount(filteredCountries.length);
+    }, [filteredCountries.length]);
 
     const sortedCountries = filteredCountries.slice().sort(function (a, b) {
         if (sortField === "name") {
@@ -133,31 +169,18 @@ function CountriesContainer() {
         }
     }
 
-    function handleRegionChange(region) {
-        setSelectedRegion(region);
-
-        const nextMax = countriesInRegion(region).length;
-
-        if (visibleCount > nextMax) {
-            setVisibleCount(nextMax);
-        }
-    }
-
     return (
         <>
             <div className="kpi-container">
-                <KpiCard
-                    title="Number of countries"
-                    value={countryCountText}
-                />
-                <KpiCard
-                    title="Total population"
-                    value={populationText}
-                />
-                <KpiCard
-                    title="Regions"
-                    value={regionCountText}
-                />
+                {kpiCards.map(function (card) {
+                    return (
+                        <KpiCard
+                            key={card.title}
+                            title={card.title}
+                            value={kpiValue(card.value)}
+                        />
+                    );
+                })}
             </div>
 
             <div className="dashboard">
@@ -171,10 +194,9 @@ function CountriesContainer() {
                         step={10}
                         onChange={setVisibleCount}
                     />
-                    <FilteredList
-                        countries={countries}
-                        selectedRegion={selectedRegion}
-                        onRegionChange={handleRegionChange}
+                    <FilterForm
+                        control={control}
+                        regions={regions}
                     />
                 </div>
 

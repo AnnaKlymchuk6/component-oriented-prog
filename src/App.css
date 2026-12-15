@@ -63,7 +63,7 @@ h1 {
 
 .kpi-card,
 .counter,
-.filtered-list {
+.filter-form {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -74,8 +74,7 @@ h1 {
   height: auto;
 }
 
-.kpi-card h3,
-.filtered-list label {
+.kpi-card h3 {
   margin: 0 0 8px;
   color: var(--muted);
   font-size: 14px;
@@ -96,9 +95,21 @@ h1 {
 }
 
 .counter h3,
-.filtered-list h2 {
+.filter-form h2 {
   margin: 0 0 12px;
   font-size: 18px;
+}
+
+.filter-form label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.filter-form input,
+.filter-form select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
 }
 
 .counter-buttons {
@@ -108,7 +119,8 @@ h1 {
 }
 
 button,
-select {
+select,
+input {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
@@ -117,8 +129,13 @@ select {
   cursor: pointer;
 }
 
+input {
+  cursor: text;
+}
+
 button:hover,
-select:hover {
+select:hover,
+input:hover {
   border-color: var(--accent);
 }
 

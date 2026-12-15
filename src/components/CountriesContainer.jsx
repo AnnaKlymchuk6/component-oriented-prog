@@ -5,13 +5,11 @@ import Counter from "./Counter";
 import FilterForm from "./FilterForm";
 import CountriesStatus from "./CountriesStatus";
 import useDebounce from "../hooks/useDebounce";
+import useFetch from "../hooks/useFetch";
 
 const COUNTRIES_URL = "https://flagdex.net/api/v1/countries.json";
 
 function CountriesContainer() {
-    const [countries, setCountries] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
     const [visibleCount, setVisibleCount] = useState(0);
     const [sortField, setSortField] = useState("name");
     const [sortDirection, setSortDirection] = useState("asc");
@@ -31,28 +29,15 @@ function CountriesContainer() {
     const debouncedSearch = useDebounce(search, 400);
     const debouncedMinPopulation = useDebounce(minPopulation, 400);
 
-    useEffect(function () {
-        fetch(COUNTRIES_URL)
-            .then(function (response) {
-                if (response.ok === false) {
-                    throw new Error("Request failed");
-                }
+    const { data, loading, error } = useFetch(COUNTRIES_URL);
 
-                return response.json();
-            })
-            .then(function (data) {
-                const members = data.countries.filter(function (country) {
-                    return country.unMember === true;
-                });
+    let countries = [];
 
-                setCountries(members);
-                setLoading(false);
-            })
-            .catch(function () {
-                setError("Could not load countries");
-                setLoading(false);
-            });
-    }, []);
+    if (data !== null) {
+        countries = data.countries.filter(function (country) {
+            return country.unMember === true;
+        });
+    }
 
     const regions = [];
     let totalPopulation = 0;

@@ -52,7 +52,7 @@ function FilterForm(props) {
             </label>
 
             <label>
-                Minimum population
+                Minimum population (millions)
                 <Controller
                     name="minPopulation"
                     control={props.control}

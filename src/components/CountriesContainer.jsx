@@ -4,6 +4,7 @@ import KpiCard from "./KpiCard";
 import Counter from "./Counter";
 import FilterForm from "./FilterForm";
 import CountriesStatus from "./CountriesStatus";
+import useDebounce from "../hooks/useDebounce";
 
 const COUNTRIES_URL = "https://flagdex.net/api/v1/countries.json";
 
@@ -26,6 +27,9 @@ function CountriesContainer() {
     const search = watch("search");
     const region = watch("region");
     const minPopulation = watch("minPopulation");
+
+    const debouncedSearch = useDebounce(search, 400);
+    const debouncedMinPopulation = useDebounce(minPopulation, 400);
 
     useEffect(function () {
         fetch(COUNTRIES_URL)
@@ -91,7 +95,7 @@ function CountriesContainer() {
     }
 
     const filteredCountries = countries.filter(function (country) {
-        const query = search.trim().toLowerCase();
+        const query = debouncedSearch.trim().toLowerCase();
 
         if (query !== "" && country.name.toLowerCase().includes(query) === false) {
             return false;
@@ -101,8 +105,8 @@ function CountriesContainer() {
             return false;
         }
 
-        if (minPopulation !== "") {
-            const min = Number(minPopulation);
+        if (debouncedMinPopulation !== "") {
+            const min = Number(debouncedMinPopulation) * 1000000;
 
             if (country.population === null || country.population < min) {
                 return false;

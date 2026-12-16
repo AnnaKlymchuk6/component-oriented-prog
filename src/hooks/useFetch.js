@@ -33,7 +33,6 @@ function useFetch(url, params) {
     useEffect(function () {
         let ignore = false;
 
-        setLoading(true);
         setError("");
 
         fetch(requestUrl)

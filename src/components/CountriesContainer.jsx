@@ -29,7 +29,19 @@ function CountriesContainer() {
     const debouncedSearch = useDebounce(search, 400);
     const debouncedMinPopulation = useDebounce(minPopulation, 400);
 
-    const { data, loading, error } = useFetch(COUNTRIES_URL);
+    let regionParam = "";
+
+    if (region !== "All") {
+        regionParam = region;
+    }
+
+    const params = {
+        search: debouncedSearch.trim(),
+        region: regionParam,
+        minPopulation: debouncedMinPopulation,
+    };
+
+    const { data, loading, error } = useFetch(COUNTRIES_URL, params);
 
     let countries = [];
 
@@ -40,11 +52,41 @@ function CountriesContainer() {
     }
 
     const regions = [];
-    let totalPopulation = 0;
 
     countries.forEach(function (country) {
         if (regions.includes(country.region) === false) {
             regions.push(country.region);
+        }
+    });
+
+    const filteredCountries = countries.filter(function (country) {
+        const query = params.search.toLowerCase();
+
+        if (query !== "" && country.name.toLowerCase().includes(query) === false) {
+            return false;
+        }
+
+        if (params.region !== "" && country.region !== params.region) {
+            return false;
+        }
+
+        if (params.minPopulation !== "") {
+            const min = Number(params.minPopulation) * 1000000;
+
+            if (country.population === null || country.population < min) {
+                return false;
+            }
+        }
+
+        return true;
+    });
+
+    const selectedRegions = [];
+    let totalPopulation = 0;
+
+    filteredCountries.forEach(function (country) {
+        if (selectedRegions.includes(country.region) === false) {
+            selectedRegions.push(country.region);
         }
 
         if (country.population !== null) {
@@ -55,7 +97,7 @@ function CountriesContainer() {
     const kpiCards = [
         {
             title: "Number of countries",
-            value: String(countries.length),
+            value: String(filteredCountries.length),
         },
         {
             title: "Total population",
@@ -63,7 +105,7 @@ function CountriesContainer() {
         },
         {
             title: "Regions",
-            value: String(regions.length),
+            value: String(selectedRegions.length),
         },
     ];
 
@@ -78,28 +120,6 @@ function CountriesContainer() {
 
         return value;
     }
-
-    const filteredCountries = countries.filter(function (country) {
-        const query = debouncedSearch.trim().toLowerCase();
-
-        if (query !== "" && country.name.toLowerCase().includes(query) === false) {
-            return false;
-        }
-
-        if (region !== "All" && country.region !== region) {
-            return false;
-        }
-
-        if (debouncedMinPopulation !== "") {
-            const min = Number(debouncedMinPopulation) * 1000000;
-
-            if (country.population === null || country.population < min) {
-                return false;
-            }
-        }
-
-        return true;
-    });
 
     useEffect(function () {
         setVisibleCount(filteredCountries.length);

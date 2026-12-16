@@ -14,7 +14,7 @@ function CountriesContainer() {
     const [sortField, setSortField] = useState("name");
     const [sortDirection, setSortDirection] = useState("asc");
 
-    const { control, watch } = useForm({
+    const { control, watch, reset } = useForm({
         defaultValues: {
             search: "",
             region: "All",
@@ -166,6 +166,10 @@ function CountriesContainer() {
 
     const visibleCountries = sortedCountries.slice(0, visibleCount);
 
+    function handleResetFilters() {
+        reset();
+    }
+
     function handleSortField(field) {
         setSortField(field);
     }
@@ -206,6 +210,7 @@ function CountriesContainer() {
                     <FilterForm
                         control={control}
                         regions={regions}
+                        onReset={handleResetFilters}
                     />
                 </div>
 

@@ -68,6 +68,10 @@ function FilterForm(props) {
                     }}
                 />
             </label>
+
+            <button type="button" onClick={props.onReset}>
+                Reset filters
+            </button>
         </form>
     );
 }

@@ -9,6 +9,18 @@ function joinValues(items) {
     return items.join(", ");
 }
 
+function findByCode(countries, code) {
+    let found = null;
+
+    countries.forEach(function (country) {
+        if (country.iso2.toLowerCase() === code.toLowerCase()) {
+            found = country;
+        }
+    });
+
+    return found;
+}
+
 const COUNTRIES_URL = "https://flagdex.net/api/v1/countries.json";
 
 function CountryPage() {
@@ -17,13 +29,29 @@ function CountryPage() {
     const { data, loading, error } = useFetch(countryUrl);
     const list = useFetch(COUNTRIES_URL);
 
-    let body = <p className="status-message">Loading country...</p>;
+    let knownCountry = null;
 
-    if (loading === false && error !== "") {
-        body = <p className="status-message">{error}</p>;
+    if (list.data !== null) {
+        knownCountry = findByCode(list.data.countries, params.code);
     }
 
-    if (loading === false && error === "" && data !== null) {
+    let missing = false;
+
+    if (list.data !== null && knownCountry === null) {
+        missing = true;
+    }
+
+    if (loading === false && error !== "") {
+        missing = true;
+    }
+
+    let body = <p className="status-message">Loading country...</p>;
+
+    if (missing) {
+        body = <p className="status-message">Country not found</p>;
+    }
+
+    if (missing === false && loading === false && error === "" && data !== null) {
         let capital = "—";
 
         if (data.capital.length > 0) {

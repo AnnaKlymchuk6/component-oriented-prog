@@ -176,6 +176,10 @@ button:disabled:hover {
   border-bottom: 1px solid var(--border);
 }
 
+.countries-table tbody tr {
+  cursor: pointer;
+}
+
 .sort-controls {
   display: flex;
   gap: 8px;

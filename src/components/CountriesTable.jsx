@@ -1,6 +1,14 @@
+import { useNavigate } from "react-router";
+
 function CountriesTable(props) {
+    const navigate = useNavigate();
+
     function handleFieldChange(event) {
         props.onSortField(event.target.value);
+    }
+
+    function openCountry(code) {
+        navigate("/country/" + code);
     }
 
     return (
@@ -44,7 +52,12 @@ function CountriesTable(props) {
                             }
 
                             return (
-                                <tr key={country.iso3}>
+                                <tr
+                                    key={country.iso3}
+                                    onClick={function () {
+                                        openCountry(country.iso2);
+                                    }}
+                                >
                                     <td>{country.name}</td>
                                     <td>{capital}</td>
                                     <td>{country.region}</td>

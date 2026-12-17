@@ -180,6 +180,37 @@ button:disabled:hover {
   cursor: pointer;
 }
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  border-color: var(--accent);
+}
+
+.country-page {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.country-page h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.country-page p {
+  margin: 0 0 8px;
+}
+
 .sort-controls {
   display: flex;
   gap: 8px;

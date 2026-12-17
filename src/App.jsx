@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Route, Routes } from "react-router";
 import "./App.css";
 import Toggle from "./components/Toggle";
 import CountriesContainer from "./components/CountriesContainer";
+import CountryPage from "./pages/CountryPage";
 
 function App() {
 
@@ -22,7 +24,10 @@ function App() {
                     />
                 </header>
 
-                <CountriesContainer />
+                <Routes>
+                    <Route path="/" element={<CountriesContainer />} />
+                    <Route path="/country/:code" element={<CountryPage />} />
+                </Routes>
             </div>
         </div>
     );

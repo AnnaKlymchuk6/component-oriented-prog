@@ -1,27 +1,20 @@
-import { useState } from "react";
+import { useContext } from "react";
 import { Route, Routes } from "react-router";
+import { ThemeContext } from "./context/ThemeContext";
 import "./App.css";
 import Toggle from "./components/Toggle";
 import CountriesContainer from "./components/CountriesContainer";
 import CountryPage from "./pages/CountryPage";
 
 function App() {
-
-    const [isDark, setIsDark] = useState(false);
-
-    function themeToggle(){
-        setIsDark(!isDark);
-    }
+    const theme = useContext(ThemeContext);
 
     return (
-        <div className={isDark ? "dark-theme" : "light-theme"}>
+        <div className={theme.isDark ? "dark-theme" : "light-theme"}>
             <div className="page">
                 <header className="header">
                     <h1>Countries Dashboard</h1>
-                    <Toggle
-                        isDark={isDark}
-                        onToggle={themeToggle}
-                    />
+                    <Toggle />
                 </header>
 
                 <Routes>

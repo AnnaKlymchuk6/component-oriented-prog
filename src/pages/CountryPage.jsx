@@ -1,5 +1,15 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router";
-import useFetch from "../hooks/useFetch";
+import {
+    loadCountry,
+    selectCountries,
+    selectCountriesStatus,
+    selectCurrentCountry,
+    selectCurrentError,
+    selectCurrentLoading,
+    selectCurrentMissing,
+} from "../store/countriesSlice";
 
 function joinValues(items) {
     if (items.length === 0) {
@@ -21,85 +31,96 @@ function findByCode(countries, code) {
     return found;
 }
 
-const COUNTRIES_URL = "https://flagdex.net/api/v1/countries.json";
-
 function CountryPage() {
     const params = useParams();
-    const countryUrl = "https://flagdex.net/api/v1/country/" + params.code.toLowerCase() + ".json";
-    const { data, loading, error } = useFetch(countryUrl);
-    const list = useFetch(COUNTRIES_URL);
+    const dispatch = useDispatch();
+    const countries = useSelector(selectCountries);
+    const listStatus = useSelector(selectCountriesStatus);
+    const country = useSelector(selectCurrentCountry);
+    const loading = useSelector(selectCurrentLoading);
+    const error = useSelector(selectCurrentError);
+    const missing = useSelector(selectCurrentMissing);
 
-    let knownCountry = null;
+    useEffect(function () {
+        dispatch(loadCountry(params.code));
+    }, [dispatch, params.code]);
 
-    if (list.data !== null) {
-        knownCountry = findByCode(list.data.countries, params.code);
+    let unknownCode = false;
+
+    if (listStatus === "ready" && findByCode(countries, params.code) === null) {
+        unknownCode = true;
     }
 
-    let missing = false;
-
-    if (list.data !== null && knownCountry === null) {
-        missing = true;
-    }
-
-    if (loading === false && error !== "") {
-        missing = true;
-    }
-
-    let body = <p className="status-message">Loading country...</p>;
-
-    if (missing) {
-        body = <p className="status-message">Country not found</p>;
-    }
-
-    if (missing === false && loading === false && error === "" && data !== null) {
-        let capital = "—";
-
-        if (data.capital.length > 0) {
-            capital = data.capital[0];
-        }
-
-        const currencyNames = [];
-
-        data.currencies.forEach(function (currency) {
-            currencyNames.push(currency.name);
-        });
-
-        let neighbors = "—";
-
-        if (data.borders.length > 0 && list.data === null) {
-            neighbors = "...";
-        }
-
-        if (data.borders.length > 0 && list.data !== null) {
-            const names = [];
-
-            data.borders.forEach(function (code) {
-                list.data.countries.forEach(function (country) {
-                    if (country.iso3 === code) {
-                        names.push(country.name);
-                    }
-                });
-            });
-
-            neighbors = joinValues(names);
-        }
-
-        body = (
-            <section className="country-page">
-                <h2>{data.name}</h2>
-                <p>Capital: {capital}</p>
-                <p>Languages: {joinValues(data.languages)}</p>
-                <p>Currencies: {joinValues(currencyNames)}</p>
-                <p>Neighbors: {neighbors}</p>
-            </section>
+    if (loading) {
+        return (
+            <>
+                <Link className="back-link" to="/">Back</Link>
+                <p className="status-message">Loading country...</p>
+            </>
         );
     }
 
+    if (error !== "") {
+        return (
+            <>
+                <Link className="back-link" to="/">Back</Link>
+                <p className="status-message">{error}</p>
+            </>
+        );
+    }
+
+    if (missing || unknownCode || country === null) {
+        return (
+            <>
+                <Link className="back-link" to="/">Back</Link>
+                <p className="status-message">Country not found</p>
+            </>
+        );
+    }
+
+    let capital = "—";
+
+    if (country.capital.length > 0) {
+        capital = country.capital[0];
+    }
+
+    const currencyNames = [];
+
+    country.currencies.forEach(function (currency) {
+        currencyNames.push(currency.name);
+    });
+
+    let neighbors = "—";
+
+    if (country.borders.length > 0 && listStatus !== "ready" && listStatus !== "error") {
+        neighbors = "...";
+    }
+
+    if (country.borders.length > 0 && listStatus === "ready") {
+        const names = [];
+
+        country.borders.forEach(function (code) {
+            countries.forEach(function (item) {
+                if (item.iso3 === code) {
+                    names.push(item.name);
+                }
+            });
+        });
+
+        neighbors = joinValues(names);
+    }
+
     return (
-        <div>
+        <>
             <Link className="back-link" to="/">Back</Link>
-            {body}
-        </div>
+            <section className="country-page">
+                <h2>{country.name}</h2>
+                <p>Capital: {capital}</p>
+                <p>Languages: {joinValues(country.languages)}</p>
+                <p>Currencies: {joinValues(currencyNames)}</p>
+                <p>Neighbors: {neighbors}</p>
+            </section>
+        </>
     );
 }
 

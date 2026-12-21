@@ -5,10 +5,12 @@ import Counter from "./Counter";
 import FilterForm from "./FilterForm";
 import CountriesStatus from "./CountriesStatus";
 import useDebounce from "../hooks/useDebounce";
-import useFetch from "../hooks/useFetch";
 import { selectMinPopulation, selectRegion, selectSearch } from "../store/filtersSlice";
-
-const COUNTRIES_URL = "https://flagdex.net/api/v1/countries.json";
+import {
+    selectCountries,
+    selectCountriesError,
+    selectCountriesStatus,
+} from "../store/countriesSlice";
 
 function CountriesContainer() {
     const [visibleCount, setVisibleCount] = useState(0);
@@ -18,31 +20,24 @@ function CountriesContainer() {
     const search = useSelector(selectSearch);
     const region = useSelector(selectRegion);
     const minPopulation = useSelector(selectMinPopulation);
+    const list = useSelector(selectCountries);
+    const status = useSelector(selectCountriesStatus);
+    const loadError = useSelector(selectCountriesError);
 
     const debouncedSearch = useDebounce(search, 400);
     const debouncedMinPopulation = useDebounce(minPopulation, 400);
 
-    let regionParam = "";
+    let loading = false;
 
-    if (region !== "All") {
-        regionParam = region;
+    if (status === "idle" || status === "loading") {
+        loading = true;
     }
 
-    const params = {
-        search: debouncedSearch.trim(),
-        region: regionParam,
-        minPopulation: debouncedMinPopulation,
-    };
+    const error = loadError;
 
-    const { data, loading, error } = useFetch(COUNTRIES_URL, params);
-
-    let countries = [];
-
-    if (data !== null) {
-        countries = data.countries.filter(function (country) {
-            return country.unMember === true;
-        });
-    }
+    const countries = list.filter(function (country) {
+        return country.unMember === true;
+    });
 
     const regions = [];
 
@@ -53,18 +48,18 @@ function CountriesContainer() {
     });
 
     const filteredCountries = countries.filter(function (country) {
-        const query = params.search.toLowerCase();
+        const query = debouncedSearch.trim().toLowerCase();
 
         if (query !== "" && country.name.toLowerCase().includes(query) === false) {
             return false;
         }
 
-        if (params.region !== "" && country.region !== params.region) {
+        if (region !== "All" && country.region !== region) {
             return false;
         }
 
-        if (params.minPopulation !== "") {
-            const min = Number(params.minPopulation) * 1000000;
+        if (debouncedMinPopulation !== "") {
+            const min = Number(debouncedMinPopulation) * 1000000;
 
             if (country.population === null || country.population < min) {
                 return false;

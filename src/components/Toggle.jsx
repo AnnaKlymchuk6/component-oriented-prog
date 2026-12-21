@@ -1,12 +1,17 @@
-import { useContext } from "react";
-import { ThemeContext } from "../context/ThemeContext";
+import { useDispatch, useSelector } from "react-redux";
+import { selectIsDark, toggleTheme } from "../store/themeSlice";
 
 function Toggle() {
-    const theme = useContext(ThemeContext);
+    const isDark = useSelector(selectIsDark);
+    const dispatch = useDispatch();
+
+    function handleToggle() {
+        dispatch(toggleTheme());
+    }
 
     return (
-        <button className="theme-toggle" onClick={theme.toggleTheme}>
-            {theme.isDark ? "Light mode" : "Dark mode"}
+        <button className="theme-toggle" onClick={handleToggle}>
+            {isDark ? "Light mode" : "Dark mode"}
         </button>
     );
 }

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
 import KpiCard from "./KpiCard";
 import Counter from "./Counter";
 import FilterForm from "./FilterForm";
 import CountriesStatus from "./CountriesStatus";
 import useDebounce from "../hooks/useDebounce";
 import useFetch from "../hooks/useFetch";
+import { selectMinPopulation, selectRegion, selectSearch } from "../store/filtersSlice";
 
 const COUNTRIES_URL = "https://flagdex.net/api/v1/countries.json";
 
@@ -14,17 +15,9 @@ function CountriesContainer() {
     const [sortField, setSortField] = useState("name");
     const [sortDirection, setSortDirection] = useState("asc");
 
-    const { control, watch, reset } = useForm({
-        defaultValues: {
-            search: "",
-            region: "All",
-            minPopulation: "",
-        },
-    });
-
-    const search = watch("search");
-    const region = watch("region");
-    const minPopulation = watch("minPopulation");
+    const search = useSelector(selectSearch);
+    const region = useSelector(selectRegion);
+    const minPopulation = useSelector(selectMinPopulation);
 
     const debouncedSearch = useDebounce(search, 400);
     const debouncedMinPopulation = useDebounce(minPopulation, 400);
@@ -166,10 +159,6 @@ function CountriesContainer() {
 
     const visibleCountries = sortedCountries.slice(0, visibleCount);
 
-    function handleResetFilters() {
-        reset();
-    }
-
     function handleSortField(field) {
         setSortField(field);
     }
@@ -207,11 +196,7 @@ function CountriesContainer() {
                         step={10}
                         onChange={setVisibleCount}
                     />
-                    <FilterForm
-                        control={control}
-                        regions={regions}
-                        onReset={handleResetFilters}
-                    />
+                    <FilterForm regions={regions} />
                 </div>
 
                 <CountriesStatus

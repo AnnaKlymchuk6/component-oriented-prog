@@ -1,10 +1,39 @@
-import { Controller } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import {
+    resetFilters,
+    selectMinPopulation,
+    selectRegion,
+    selectSearch,
+    setMinPopulation,
+    setRegion,
+    setSearch,
+} from "../store/filtersSlice";
 
 function FilterForm(props) {
+    const search = useSelector(selectSearch);
+    const region = useSelector(selectRegion);
+    const minPopulation = useSelector(selectMinPopulation);
+    const dispatch = useDispatch();
     const regionOptions = ["All"].concat(props.regions);
 
     function handleSubmit(event) {
         event.preventDefault();
+    }
+
+    function handleSearch(event) {
+        dispatch(setSearch(event.target.value));
+    }
+
+    function handleRegion(event) {
+        dispatch(setRegion(event.target.value));
+    }
+
+    function handleMinPopulation(event) {
+        dispatch(setMinPopulation(event.target.value));
+    }
+
+    function handleReset() {
+        dispatch(resetFilters());
     }
 
     return (
@@ -13,63 +42,33 @@ function FilterForm(props) {
 
             <label>
                 Search by name
-                <Controller
-                    name="search"
-                    control={props.control}
-                    render={function (controllerProps) {
-                        return (
-                            <input
-                                value={controllerProps.field.value}
-                                onChange={controllerProps.field.onChange}
-                            />
-                        );
-                    }}
-                />
+                <input value={search} onChange={handleSearch} />
             </label>
 
             <label>
                 Region
-                <Controller
-                    name="region"
-                    control={props.control}
-                    render={function (controllerProps) {
+                <select value={region} onChange={handleRegion}>
+                    {regionOptions.map(function (regionName) {
                         return (
-                            <select
-                                value={controllerProps.field.value}
-                                onChange={controllerProps.field.onChange}
-                            >
-                                {regionOptions.map(function (region) {
-                                    return (
-                                        <option key={region} value={region}>
-                                            {region}
-                                        </option>
-                                    );
-                                })}
-                            </select>
+                            <option key={regionName} value={regionName}>
+                                {regionName}
+                            </option>
                         );
-                    }}
-                />
+                    })}
+                </select>
             </label>
 
             <label>
                 Minimum population (millions)
-                <Controller
-                    name="minPopulation"
-                    control={props.control}
-                    render={function (controllerProps) {
-                        return (
-                            <input
-                                type="number"
-                                min="0"
-                                value={controllerProps.field.value}
-                                onChange={controllerProps.field.onChange}
-                            />
-                        );
-                    }}
+                <input
+                    type="number"
+                    min="0"
+                    value={minPopulation}
+                    onChange={handleMinPopulation}
                 />
             </label>
 
-            <button type="button" onClick={props.onReset}>
+            <button type="button" onClick={handleReset}>
                 Reset filters
             </button>
         </form>

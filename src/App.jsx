@@ -1,16 +1,16 @@
-import { useContext } from "react";
+import { useSelector } from "react-redux";
 import { Route, Routes } from "react-router";
-import { ThemeContext } from "./context/ThemeContext";
+import { selectIsDark } from "./store/themeSlice";
 import "./App.css";
 import Toggle from "./components/Toggle";
 import CountriesContainer from "./components/CountriesContainer";
 import CountryPage from "./pages/CountryPage";
 
 function App() {
-    const theme = useContext(ThemeContext);
+    const isDark = useSelector(selectIsDark);
 
     return (
-        <div className={theme.isDark ? "dark-theme" : "light-theme"}>
+        <div className={isDark ? "dark-theme" : "light-theme"}>
             <div className="page">
                 <header className="header">
                     <h1>Countries Dashboard</h1>

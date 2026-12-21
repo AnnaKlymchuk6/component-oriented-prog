@@ -8,13 +8,23 @@ import {
     setRegion,
     setSearch,
 } from "../store/filtersSlice";
+import { selectCountries } from "../store/countriesSlice";
 
-function FilterForm(props) {
+function FilterForm() {
     const search = useSelector(selectSearch);
     const region = useSelector(selectRegion);
     const minPopulation = useSelector(selectMinPopulation);
+    const list = useSelector(selectCountries);
     const dispatch = useDispatch();
-    const regionOptions = ["All"].concat(props.regions);
+    const regions = [];
+
+    list.forEach(function (country) {
+        if (country.unMember === true && regions.includes(country.region) === false) {
+            regions.push(country.region);
+        }
+    });
+
+    const regionOptions = ["All"].concat(regions);
 
     function handleSubmit(event) {
         event.preventDefault();

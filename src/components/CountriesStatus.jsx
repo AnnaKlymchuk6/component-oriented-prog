@@ -1,12 +1,17 @@
+import { useSelector } from "react-redux";
 import CountriesTable from "./CountriesTable";
+import { selectCountriesError, selectCountriesStatus } from "../store/countriesSlice";
 
 function CountriesStatus(props) {
-    if (props.loading) {
+    const status = useSelector(selectCountriesStatus);
+    const error = useSelector(selectCountriesError);
+
+    if (status === "idle" || status === "loading") {
         return <p className="status-message">Loading countries...</p>;
     }
 
-    if (props.error) {
-        return <p className="status-message">{props.error}</p>;
+    if (error !== "") {
+        return <p className="status-message">{error}</p>;
     }
 
     if (props.countries.length === 0) {

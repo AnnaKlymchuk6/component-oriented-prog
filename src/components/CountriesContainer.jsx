@@ -39,14 +39,6 @@ function CountriesContainer() {
         return country.unMember === true;
     });
 
-    const regions = [];
-
-    countries.forEach(function (country) {
-        if (regions.includes(country.region) === false) {
-            regions.push(country.region);
-        }
-    });
-
     const filteredCountries = countries.filter(function (country) {
         const query = debouncedSearch.trim().toLowerCase();
 
@@ -191,12 +183,10 @@ function CountriesContainer() {
                         step={10}
                         onChange={setVisibleCount}
                     />
-                    <FilterForm regions={regions} />
+                    <FilterForm />
                 </div>
 
                 <CountriesStatus
-                    loading={loading}
-                    error={error}
                     countries={visibleCountries}
                     sortField={sortField}
                     sortDirection={sortDirection}

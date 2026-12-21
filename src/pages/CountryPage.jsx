@@ -10,6 +10,7 @@ import {
     selectCurrentLoading,
     selectCurrentMissing,
 } from "../store/countriesSlice";
+import { selectFavoriteCodes, toggleFavorite } from "../store/favoritesSlice";
 
 function joinValues(items) {
     if (items.length === 0) {
@@ -40,6 +41,7 @@ function CountryPage() {
     const loading = useSelector(selectCurrentLoading);
     const error = useSelector(selectCurrentError);
     const missing = useSelector(selectCurrentMissing);
+    const favoriteCodes = useSelector(selectFavoriteCodes);
 
     useEffect(function () {
         dispatch(loadCountry(params.code));
@@ -110,6 +112,18 @@ function CountryPage() {
         neighbors = joinValues(names);
     }
 
+    function handleFavorite() {
+        dispatch(toggleFavorite(country.iso2));
+    }
+
+    let favoriteText = "no";
+    let favoriteButton = "Add to favorites";
+
+    if (favoriteCodes.includes(country.iso2)) {
+        favoriteText = "yes";
+        favoriteButton = "Remove from favorites";
+    }
+
     return (
         <>
             <Link className="back-link" to="/">Back</Link>
@@ -119,6 +133,10 @@ function CountryPage() {
                 <p>Languages: {joinValues(country.languages)}</p>
                 <p>Currencies: {joinValues(currencyNames)}</p>
                 <p>Neighbors: {neighbors}</p>
+                <p>Favorite: {favoriteText}</p>
+                <button type="button" onClick={handleFavorite}>
+                    {favoriteButton}
+                </button>
             </section>
         </>
     );

@@ -211,6 +211,11 @@ button:disabled:hover {
   margin: 0 0 8px;
 }
 
+.countries-table td button,
+.country-page button {
+  margin-top: 4px;
+}
+
 .sort-controls {
   display: flex;
   gap: 8px;

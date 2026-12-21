@@ -1,7 +1,11 @@
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
+import { selectFavoriteCodes, toggleFavorite } from "../store/favoritesSlice";
 
 function CountriesTable(props) {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const favoriteCodes = useSelector(selectFavoriteCodes);
 
     function handleFieldChange(event) {
         props.onSortField(event.target.value);
@@ -9,6 +13,11 @@ function CountriesTable(props) {
 
     function openCountry(code) {
         navigate("/country/" + code);
+    }
+
+    function handleFavorite(event, code) {
+        event.stopPropagation();
+        dispatch(toggleFavorite(code));
     }
 
     return (
@@ -36,12 +45,15 @@ function CountriesTable(props) {
                             <th>Region</th>
                             <th>Subregion</th>
                             <th>Population</th>
+                            <th>Favorite</th>
                         </tr>
                     </thead>
                     <tbody>
                         {props.countries.map(function (country) {
                             let capital = "—";
                             let population = "—";
+                            let favoriteText = "No";
+                            let favoriteButton = "Add";
 
                             if (country.capital.length > 0) {
                                 capital = country.capital[0];
@@ -49,6 +61,11 @@ function CountriesTable(props) {
 
                             if (country.population !== null) {
                                 population = country.population.toLocaleString("en-US");
+                            }
+
+                            if (favoriteCodes.includes(country.iso2)) {
+                                favoriteText = "Yes";
+                                favoriteButton = "Remove";
                             }
 
                             return (
@@ -63,6 +80,18 @@ function CountriesTable(props) {
                                     <td>{country.region}</td>
                                     <td>{country.subregion}</td>
                                     <td>{population}</td>
+                                    <td>
+                                        {favoriteText}
+                                        {" "}
+                                        <button
+                                            type="button"
+                                            onClick={function (event) {
+                                                handleFavorite(event, country.iso2);
+                                            }}
+                                        >
+                                            {favoriteButton}
+                                        </button>
+                                    </td>
                                 </tr>
                             );
                         })}

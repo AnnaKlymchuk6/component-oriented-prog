@@ -4,6 +4,7 @@ import KpiCard from "./KpiCard";
 import Counter from "./Counter";
 import FilterForm from "./FilterForm";
 import CountriesStatus from "./CountriesStatus";
+import PopulationChart from "./PopulationChart";
 import useDebounce from "../hooks/useDebounce";
 import { selectMinPopulation, selectRegion, selectSearch } from "../store/filtersSlice";
 import {
@@ -71,6 +72,33 @@ function CountriesContainer() {
 
         if (country.population !== null) {
             totalPopulation = totalPopulation + country.population;
+        }
+    });
+
+    const continentOrder = ["Africa", "Americas", "Asia", "Europe", "Oceania"];
+    const continentTotals = {};
+
+    filteredCountries.forEach(function (country) {
+        if (country.population === null) {
+            return;
+        }
+
+        if (continentTotals[country.region] === undefined) {
+            continentTotals[country.region] = 0;
+        }
+
+        continentTotals[country.region] =
+            continentTotals[country.region] + country.population;
+    });
+
+    const continentData = [];
+
+    continentOrder.forEach(function (name) {
+        if (continentTotals[name] !== undefined) {
+            continentData.push({
+                continent: name,
+                population: continentTotals[name],
+            });
         }
     });
 
@@ -158,6 +186,12 @@ function CountriesContainer() {
         }
     }
 
+    let chart = null;
+
+    if (loading === false && error === "") {
+        chart = <PopulationChart data={continentData} type="bar" />;
+    }
+
     return (
         <>
             <div className="kpi-container">
@@ -171,6 +205,8 @@ function CountriesContainer() {
                     );
                 })}
             </div>
+
+            {chart}
 
             <div className="dashboard">
                 <div className="widgets">

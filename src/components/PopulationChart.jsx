@@ -1,0 +1,69 @@
+import {
+    Bar,
+    BarChart,
+    CartesianGrid,
+    Line,
+    LineChart,
+    ResponsiveContainer,
+    Tooltip,
+    XAxis,
+    YAxis,
+} from "recharts";
+
+function formatPopulation(value) {
+    return value.toLocaleString("en-US");
+}
+
+function formatMillions(value) {
+    return String(Math.round(value / 1000000));
+}
+
+function PopulationChart(props) {
+    const axisColor = { fill: "currentColor" };
+
+    let chart = (
+        <BarChart data={props.data}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="continent" tick={axisColor} />
+            <YAxis tick={axisColor} tickFormatter={formatMillions} width={70} />
+            <Tooltip formatter={formatPopulation} />
+            <Bar dataKey="population" name="Population" fill="#3563e9" />
+        </BarChart>
+    );
+
+    if (props.type === "line") {
+        chart = (
+            <LineChart data={props.data}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="continent" tick={axisColor} />
+                <YAxis tick={axisColor} tickFormatter={formatMillions} width={70} />
+                <Tooltip formatter={formatPopulation} />
+                <Line
+                    dataKey="population"
+                    name="Population"
+                    stroke="#3563e9"
+                    strokeWidth={2}
+                />
+            </LineChart>
+        );
+    }
+
+    return (
+        <section className="chart-card">
+            <h2>Population by continent</h2>
+            <p className="chart-note">Vertical axis is in millions of people</p>
+
+            {props.data.length === 0 ? (
+                <p className="status-message">No countries</p>
+            ) : (
+                <div className="chart-area">
+                    <ResponsiveContainer width="100%" height="100%">
+                        {chart}
+                    </ResponsiveContainer>
+                </div>
+            )}
+        </section>
+    );
+}
+
+export default PopulationChart;

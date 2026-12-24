@@ -7,6 +7,7 @@ import CountriesStatus from "./CountriesStatus";
 import PopulationChart from "./PopulationChart";
 import useDebounce from "../hooks/useDebounce";
 import { selectMinPopulation, selectRegion, selectSearch } from "../store/filtersSlice";
+import { selectChartType } from "../store/chartSlice";
 import {
     selectCountries,
     selectCountriesError,
@@ -24,6 +25,7 @@ function CountriesContainer() {
     const list = useSelector(selectCountries);
     const status = useSelector(selectCountriesStatus);
     const loadError = useSelector(selectCountriesError);
+    const chartType = useSelector(selectChartType);
 
     const debouncedSearch = useDebounce(search, 400);
     const debouncedMinPopulation = useDebounce(minPopulation, 400);
@@ -189,7 +191,7 @@ function CountriesContainer() {
     let chart = null;
 
     if (loading === false && error === "") {
-        chart = <PopulationChart data={continentData} type="bar" />;
+        chart = <PopulationChart data={continentData} type={chartType} />;
     }
 
     return (

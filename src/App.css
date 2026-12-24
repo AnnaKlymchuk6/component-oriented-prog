@@ -102,6 +102,28 @@ h1 {
   font-size: 18px;
 }
 
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-bottom: 12px;
+}
+
+.chart-header h2 {
+  margin: 0;
+}
+
+.chart-type-switch {
+  display: flex;
+  gap: 8px;
+}
+
+.chart-type-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .filter-form label {
   display: block;
   margin-bottom: 12px;

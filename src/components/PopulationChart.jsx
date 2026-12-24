@@ -9,6 +9,7 @@ import {
     XAxis,
     YAxis,
 } from "recharts";
+import ChartTypeSwitch from "./ChartTypeSwitch";
 
 function formatPopulation(value) {
     return value.toLocaleString("en-US");
@@ -50,7 +51,10 @@ function PopulationChart(props) {
 
     return (
         <section className="chart-card">
-            <h2>Population by continent</h2>
+            <div className="chart-header">
+                <h2>Population by continent</h2>
+                <ChartTypeSwitch />
+            </div>
             <p className="chart-note">Vertical axis is in millions of people</p>
 
             {props.data.length === 0 ? (

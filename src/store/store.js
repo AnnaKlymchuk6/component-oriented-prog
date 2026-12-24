@@ -3,6 +3,7 @@ import themeReducer from "./themeSlice";
 import filtersReducer from "./filtersSlice";
 import favoritesReducer from "./favoritesSlice";
 import countriesReducer from "./countriesSlice";
+import chartReducer from "./chartSlice";
 
 const store = configureStore({
     reducer: {
@@ -10,6 +11,7 @@ const store = configureStore({
         filters: filtersReducer,
         favorites: favoritesReducer,
         countries: countriesReducer,
+        chart: chartReducer,
     },
 });
 

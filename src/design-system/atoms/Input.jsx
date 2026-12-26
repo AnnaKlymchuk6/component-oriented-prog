@@ -21,6 +21,7 @@ function Input(props) {
 
     return (
         <input
+            id={props.id}
             className={className}
             type={inputType}
             value={props.value}

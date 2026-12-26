@@ -1,0 +1,15 @@
+.ds-kpi-title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+}
+
+.ds-kpi-value {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}

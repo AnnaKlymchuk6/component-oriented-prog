@@ -9,14 +9,21 @@ function Select(props) {
         className = className + " ds-select-md";
     }
 
+    let options = [];
+
+    if (props.options) {
+        options = props.options;
+    }
+
     return (
         <select
+            id={props.id}
             className={className}
             value={props.value}
             disabled={props.disabled}
             onChange={props.onChange}
         >
-            {props.options.map(function (option) {
+            {options.map(function (option) {
                 return (
                     <option key={option.value} value={option.value}>
                         {option.label}

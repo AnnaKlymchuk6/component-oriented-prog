@@ -1,0 +1,11 @@
+.ds-table-row td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+}
+
+.ds-table-row-clickable {
+  cursor: pointer;
+}

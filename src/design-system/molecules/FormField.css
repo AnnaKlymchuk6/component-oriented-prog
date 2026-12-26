@@ -1,0 +1,12 @@
+.ds-form-field {
+  display: block;
+  margin-bottom: var(--space-3);
+}
+
+.ds-form-field-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+}

@@ -1,0 +1,26 @@
+.ds-badge {
+  display: inline-block;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height);
+}
+
+.ds-badge-neutral {
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.ds-badge-success {
+  background: var(--color-surface);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.ds-badge-danger {
+  background: var(--color-surface);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}

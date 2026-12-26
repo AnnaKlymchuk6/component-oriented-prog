@@ -1,0 +1,56 @@
+.ds-button {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height);
+  cursor: pointer;
+}
+
+.ds-button-sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.ds-button-md {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-md);
+}
+
+.ds-button-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ds-button-secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.ds-button-danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-on-danger);
+}
+
+.ds-button-secondary:hover {
+  border-color: var(--color-primary);
+}
+
+.ds-button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+.ds-button:disabled:hover {
+  border-color: var(--color-border);
+}
+
+.ds-button-primary:disabled:hover {
+  border-color: var(--color-primary);
+}
+
+.ds-button-danger:disabled:hover {
+  border-color: var(--color-danger);
+}

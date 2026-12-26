@@ -1,0 +1,23 @@
+.ds-spinner {
+  display: inline-block;
+  border: var(--border-width-strong) solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: ds-spin var(--duration-spin) linear infinite;
+}
+
+.ds-spinner-sm {
+  width: var(--size-spinner-sm);
+  height: var(--size-spinner-sm);
+}
+
+.ds-spinner-md {
+  width: var(--size-spinner-md);
+  height: var(--size-spinner-md);
+}
+
+@keyframes ds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

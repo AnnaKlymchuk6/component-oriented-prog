@@ -1,0 +1,37 @@
+.ds-input {
+  display: block;
+  width: 100%;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+}
+
+.ds-input-sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.ds-input-md {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-md);
+}
+
+.ds-input:hover {
+  border-color: var(--color-primary);
+}
+
+.ds-input-invalid {
+  border-color: var(--color-danger);
+}
+
+.ds-input:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+.ds-input:disabled:hover {
+  border-color: var(--color-border);
+}

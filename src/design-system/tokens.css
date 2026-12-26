@@ -1,0 +1,79 @@
+:root {
+  /* Palette: raw colors. Components should use semantic tokens below. */
+  --palette-white: #ffffff;
+  --palette-gray-50: #f3f5f8;
+  --palette-gray-200: #e2e8f0;
+  --palette-gray-500: #667588;
+  --palette-gray-900: #1d2633;
+  --palette-blue-300: #8aaffe;
+  --palette-blue-600: #3563e9;
+  --palette-red-600: #c03535;
+  --palette-green-600: #1f8a4c;
+  --palette-dark-bg: #141a22;
+  --palette-dark-surface: #1e2630;
+  --palette-dark-border: #314052;
+  --palette-dark-text: #f2f5f8;
+  --palette-dark-muted: #a8b3c0;
+  --palette-dark-danger: #ff8a8a;
+  --palette-dark-success: #7dcea0;
+
+  /* Semantic colors */
+  --color-bg: var(--palette-gray-50);
+  --color-surface: var(--palette-white);
+  --color-text: var(--palette-gray-900);
+  --color-muted: var(--palette-gray-500);
+  --color-border: var(--palette-gray-200);
+  --color-primary: var(--palette-blue-600);
+  --color-on-primary: var(--palette-white);
+  --color-danger: var(--palette-red-600);
+  --color-success: var(--palette-green-600);
+
+  /* Typography */
+  --font-family: Arial, sans-serif;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 28px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --line-height: 1.4;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 32px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(29, 38, 51, 0.08);
+  --shadow-md: 0 4px 12px rgba(29, 38, 51, 0.12);
+
+  /* Other visual constants */
+  --border-width: 1px;
+  --opacity-disabled: 0.45;
+  --layout-page-max: 1080px;
+  --layout-sidebar: 260px;
+  --layout-chart-height: 280px;
+  --layout-table-max: 560px;
+}
+
+:root:has(.dark-theme),
+.dark-theme {
+  --color-bg: var(--palette-dark-bg);
+  --color-surface: var(--palette-dark-surface);
+  --color-text: var(--palette-dark-text);
+  --color-muted: var(--palette-dark-muted);
+  --color-border: var(--palette-dark-border);
+  --color-primary: var(--palette-blue-300);
+  --color-on-primary: var(--palette-gray-900);
+  --color-danger: var(--palette-dark-danger);
+  --color-success: var(--palette-dark-success);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+}

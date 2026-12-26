@@ -24,25 +24,25 @@ function PopulationChart(props) {
 
     let chart = (
         <BarChart data={props.data}>
-            <CartesianGrid strokeDasharray="3 3" />
+            <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
             <XAxis dataKey="continent" tick={axisColor} />
             <YAxis tick={axisColor} tickFormatter={formatMillions} width={70} />
             <Tooltip formatter={formatPopulation} />
-            <Bar dataKey="population" name="Population" fill="#3563e9" />
+            <Bar dataKey="population" name="Population" fill="var(--color-primary)" />
         </BarChart>
     );
 
     if (props.type === "line") {
         chart = (
             <LineChart data={props.data}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
                 <XAxis dataKey="continent" tick={axisColor} />
                 <YAxis tick={axisColor} tickFormatter={formatMillions} width={70} />
                 <Tooltip formatter={formatPopulation} />
                 <Line
                     dataKey="population"
                     name="Population"
-                    stroke="#3563e9"
+                    stroke="var(--color-primary)"
                     strokeWidth={2}
                 />
             </LineChart>

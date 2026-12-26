@@ -1,3 +1,5 @@
+import { Button, Card } from "../design-system";
+
 function Counter(props) {
     function decrease() {
         if (props.count <= props.min) {
@@ -36,24 +38,24 @@ function Counter(props) {
     }
 
     return (
-        <div className="counter">
-            <h3>{props.title}</h3>
-            <p className="counter-value">{props.count}</p>
+        <Card>
+            <h3 className="widget-title">{props.title}</h3>
+            <p className="widget-value">{props.count}</p>
 
             <div className="counter-buttons">
-                <button onClick={decrease} disabled={props.count <= props.min}>
+                <Button onClick={decrease} disabled={props.count <= props.min}>
                     -{props.step}
-                </button>
+                </Button>
 
-                <button onClick={reset}>
+                <Button onClick={reset}>
                     Reset
-                </button>
+                </Button>
 
-                <button onClick={increase} disabled={props.count >= props.max}>
+                <Button onClick={increase} disabled={props.count >= props.max}>
                     +{props.step}
-                </button>
+                </Button>
             </div>
-        </div>
+        </Card>
     );
 }
 

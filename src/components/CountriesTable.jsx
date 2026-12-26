@@ -1,6 +1,21 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
+import { Badge, Button, DataTable, FormField, Select } from "../design-system";
 import { selectFavoriteCodes, toggleFavorite } from "../store/favoritesSlice";
+
+const sortOptions = [
+    { value: "name", label: "Name" },
+    { value: "population", label: "Population" },
+];
+
+const columns = [
+    { key: "name", title: "Name" },
+    { key: "capital", title: "Capital" },
+    { key: "region", title: "Region" },
+    { key: "subregion", title: "Subregion" },
+    { key: "population", title: "Population" },
+    { key: "favorite", title: "Favorite" },
+];
 
 function CountriesTable(props) {
     const navigate = useNavigate();
@@ -11,93 +26,81 @@ function CountriesTable(props) {
         props.onSortField(event.target.value);
     }
 
-    function openCountry(code) {
-        navigate("/country/" + code);
+    function handleRowClick(row) {
+        navigate("/country/" + row.code);
     }
 
-    function handleFavorite(event, code) {
-        event.stopPropagation();
-        dispatch(toggleFavorite(code));
-    }
+    const rows = props.countries.map(function (country) {
+        let capital = "—";
+        let population = "—";
+        let favoriteText = "No";
+        let favoriteButton = "Add";
+        let favoriteVariant = "neutral";
+
+        if (country.capital.length > 0) {
+            capital = country.capital[0];
+        }
+
+        if (country.population !== null) {
+            population = country.population.toLocaleString("en-US");
+        }
+
+        if (favoriteCodes.includes(country.iso2)) {
+            favoriteText = "Yes";
+            favoriteButton = "Remove";
+            favoriteVariant = "success";
+        }
+
+        function handleFavorite(event) {
+            event.stopPropagation();
+            dispatch(toggleFavorite(country.iso2));
+        }
+
+        return {
+            id: country.iso3,
+            code: country.iso2,
+            name: country.name,
+            capital: capital,
+            region: country.region,
+            subregion: country.subregion,
+            population: population,
+            favorite: (
+                <span className="favorite-cell">
+                    <Badge variant={favoriteVariant}>{favoriteText}</Badge>
+                    <Button size="sm" onClick={handleFavorite}>
+                        {favoriteButton}
+                    </Button>
+                </span>
+            ),
+        };
+    });
 
     return (
         <div>
             <div className="sort-controls">
-                <label>
-                    Sort by:{" "}
-                    <select value={props.sortField} onChange={handleFieldChange}>
-                        <option value="name">Name</option>
-                        <option value="population">Population</option>
-                    </select>
-                </label>
+                <div className="sort-field">
+                    <FormField label="Sort by" htmlFor="sort-field">
+                        <Select
+                            id="sort-field"
+                            size="sm"
+                            value={props.sortField}
+                            options={sortOptions}
+                            onChange={handleFieldChange}
+                        />
+                    </FormField>
+                </div>
 
-                <button onClick={props.onSortDirection}>
+                <Button onClick={props.onSortDirection}>
                     Direction: {props.sortDirection}
-                </button>
+                </Button>
             </div>
 
-            <div className="countries-table-wrap">
-                <table className="countries-table">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Capital</th>
-                            <th>Region</th>
-                            <th>Subregion</th>
-                            <th>Population</th>
-                            <th>Favorite</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {props.countries.map(function (country) {
-                            let capital = "—";
-                            let population = "—";
-                            let favoriteText = "No";
-                            let favoriteButton = "Add";
-
-                            if (country.capital.length > 0) {
-                                capital = country.capital[0];
-                            }
-
-                            if (country.population !== null) {
-                                population = country.population.toLocaleString("en-US");
-                            }
-
-                            if (favoriteCodes.includes(country.iso2)) {
-                                favoriteText = "Yes";
-                                favoriteButton = "Remove";
-                            }
-
-                            return (
-                                <tr
-                                    key={country.iso3}
-                                    onClick={function () {
-                                        openCountry(country.iso2);
-                                    }}
-                                >
-                                    <td>{country.name}</td>
-                                    <td>{capital}</td>
-                                    <td>{country.region}</td>
-                                    <td>{country.subregion}</td>
-                                    <td>{population}</td>
-                                    <td>
-                                        {favoriteText}
-                                        {" "}
-                                        <button
-                                            type="button"
-                                            onClick={function (event) {
-                                                handleFavorite(event, country.iso2);
-                                            }}
-                                        >
-                                            {favoriteButton}
-                                        </button>
-                                    </td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
-            </div>
+            <DataTable
+                columns={columns}
+                rows={rows}
+                emptyText="No countries"
+                onRowClick={handleRowClick}
+            />
         </div>
     );
 }

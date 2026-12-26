@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
+import { FilterPanel, FormField, Input, Select } from "../design-system";
 import {
     resetFilters,
     selectMinPopulation,
@@ -24,11 +25,16 @@ function FilterForm() {
         }
     });
 
-    const regionOptions = ["All"].concat(regions);
+    const regionOptions = [
+        { value: "All", label: "All" },
+    ];
 
-    function handleSubmit(event) {
-        event.preventDefault();
-    }
+    regions.forEach(function (regionName) {
+        regionOptions.push({
+            value: regionName,
+            label: regionName,
+        });
+    });
 
     function handleSearch(event) {
         dispatch(setSearch(event.target.value));
@@ -47,41 +53,38 @@ function FilterForm() {
     }
 
     return (
-        <form className="filter-form" onSubmit={handleSubmit}>
-            <h2>Filters</h2>
+        <FilterPanel
+            title="Filters"
+            resetLabel="Reset filters"
+            onReset={handleReset}
+        >
+            <FormField label="Search by name" htmlFor="filter-search">
+                <Input
+                    id="filter-search"
+                    value={search}
+                    onChange={handleSearch}
+                />
+            </FormField>
 
-            <label>
-                Search by name
-                <input value={search} onChange={handleSearch} />
-            </label>
+            <FormField label="Region" htmlFor="filter-region">
+                <Select
+                    id="filter-region"
+                    value={region}
+                    options={regionOptions}
+                    onChange={handleRegion}
+                />
+            </FormField>
 
-            <label>
-                Region
-                <select value={region} onChange={handleRegion}>
-                    {regionOptions.map(function (regionName) {
-                        return (
-                            <option key={regionName} value={regionName}>
-                                {regionName}
-                            </option>
-                        );
-                    })}
-                </select>
-            </label>
-
-            <label>
-                Minimum population (millions)
-                <input
+            <FormField label="Minimum population (millions)" htmlFor="filter-population">
+                <Input
+                    id="filter-population"
                     type="number"
                     min="0"
                     value={minPopulation}
                     onChange={handleMinPopulation}
                 />
-            </label>
-
-            <button type="button" onClick={handleReset}>
-                Reset filters
-            </button>
-        </form>
+            </FormField>
+        </FilterPanel>
     );
 }
 

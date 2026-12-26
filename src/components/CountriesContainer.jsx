@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import KpiCard from "./KpiCard";
+import { KpiCard } from "../design-system";
 import Counter from "./Counter";
 import FilterForm from "./FilterForm";
 import CountriesStatus from "./CountriesStatus";

@@ -1,4 +1,5 @@
 .ds-data-table-wrap {
+  max-height: var(--layout-table-max);
   overflow: auto;
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border);

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
+import { Badge, Button, Card, Spinner } from "../design-system";
 import {
     loadCountry,
     selectCountries,
@@ -34,6 +35,7 @@ function findByCode(countries, code) {
 
 function CountryPage() {
     const params = useParams();
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const countries = useSelector(selectCountries);
     const listStatus = useSelector(selectCountriesStatus);
@@ -47,6 +49,10 @@ function CountryPage() {
         dispatch(loadCountry(params.code));
     }, [dispatch, params.code]);
 
+    function handleBack() {
+        navigate("/");
+    }
+
     let unknownCode = false;
 
     if (listStatus === "ready" && findByCode(countries, params.code) === null) {
@@ -56,8 +62,15 @@ function CountryPage() {
     if (loading) {
         return (
             <>
-                <Link className="back-link" to="/">Back</Link>
-                <p className="status-message">Loading country...</p>
+                <div className="back-row">
+                    <Button onClick={handleBack}>Back</Button>
+                </div>
+                <Card>
+                    <div className="status-block">
+                        <Spinner />
+                        <p>Loading country...</p>
+                    </div>
+                </Card>
             </>
         );
     }
@@ -65,8 +78,12 @@ function CountryPage() {
     if (error !== "") {
         return (
             <>
-                <Link className="back-link" to="/">Back</Link>
-                <p className="status-message">{error}</p>
+                <div className="back-row">
+                    <Button onClick={handleBack}>Back</Button>
+                </div>
+                <Card>
+                    <p>{error}</p>
+                </Card>
             </>
         );
     }
@@ -74,8 +91,12 @@ function CountryPage() {
     if (missing || unknownCode || country === null) {
         return (
             <>
-                <Link className="back-link" to="/">Back</Link>
-                <p className="status-message">Country not found</p>
+                <div className="back-row">
+                    <Button onClick={handleBack}>Back</Button>
+                </div>
+                <Card>
+                    <p>Country not found</p>
+                </Card>
             </>
         );
     }
@@ -116,28 +137,37 @@ function CountryPage() {
         dispatch(toggleFavorite(country.iso2));
     }
 
-    let favoriteText = "no";
+    let favoriteText = "No";
     let favoriteButton = "Add to favorites";
+    let favoriteVariant = "neutral";
 
     if (favoriteCodes.includes(country.iso2)) {
-        favoriteText = "yes";
+        favoriteText = "Yes";
         favoriteButton = "Remove from favorites";
+        favoriteVariant = "success";
     }
 
     return (
         <>
-            <Link className="back-link" to="/">Back</Link>
-            <section className="country-page">
-                <h2>{country.name}</h2>
-                <p>Capital: {capital}</p>
-                <p>Languages: {joinValues(country.languages)}</p>
-                <p>Currencies: {joinValues(currencyNames)}</p>
-                <p>Neighbors: {neighbors}</p>
-                <p>Favorite: {favoriteText}</p>
-                <button type="button" onClick={handleFavorite}>
-                    {favoriteButton}
-                </button>
-            </section>
+            <div className="back-row">
+                <Button onClick={handleBack}>Back</Button>
+            </div>
+            <Card>
+                <div className="country-details">
+                    <h2>{country.name}</h2>
+                    <p>Capital: {capital}</p>
+                    <p>Languages: {joinValues(country.languages)}</p>
+                    <p>Currencies: {joinValues(currencyNames)}</p>
+                    <p>Neighbors: {neighbors}</p>
+                    <div className="favorite-cell">
+                        <span>Favorite:</span>
+                        <Badge variant={favoriteVariant}>{favoriteText}</Badge>
+                    </div>
+                    <Button onClick={handleFavorite}>
+                        {favoriteButton}
+                    </Button>
+                </div>
+            </Card>
         </>
     );
 }

@@ -1,10 +1,21 @@
-import { Link } from "react-router";
+import { useNavigate } from "react-router";
+import { Button, Card } from "../design-system";
 
 function NotFoundPage() {
+    const navigate = useNavigate();
+
+    function handleBack() {
+        navigate("/");
+    }
+
     return (
         <>
-            <Link className="back-link" to="/">Back</Link>
-            <p className="status-message">Page not found</p>
+            <div className="back-row">
+                <Button onClick={handleBack}>Back</Button>
+            </div>
+            <Card>
+                <p>Page not found</p>
+            </Card>
         </>
     );
 }

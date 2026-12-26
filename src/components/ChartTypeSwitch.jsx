@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
+import { Button } from "../design-system";
 import { selectChartType, setChartType } from "../store/chartSlice";
 
 function ChartTypeSwitch() {
@@ -13,25 +14,25 @@ function ChartTypeSwitch() {
         dispatch(setChartType("line"));
     }
 
-    let barClass = "";
-    let lineClass = "";
+    let barVariant = "secondary";
+    let lineVariant = "secondary";
 
     if (chartType === "bar") {
-        barClass = "chart-type-active";
+        barVariant = "primary";
     }
 
     if (chartType === "line") {
-        lineClass = "chart-type-active";
+        lineVariant = "primary";
     }
 
     return (
         <div className="chart-type-switch">
-            <button type="button" className={barClass} onClick={handleBar}>
+            <Button variant={barVariant} onClick={handleBar}>
                 Bar
-            </button>
-            <button type="button" className={lineClass} onClick={handleLine}>
+            </Button>
+            <Button variant={lineVariant} onClick={handleLine}>
                 Line
-            </button>
+            </Button>
         </div>
     );
 }

@@ -22,13 +22,26 @@ function formatMillions(value) {
 
 function PopulationChart(props) {
     const axisColor = { fill: "currentColor" };
+    const tooltipStyle = {
+        background: "var(--color-surface)",
+        border: "var(--border-width) solid var(--color-border)",
+        color: "var(--color-text)",
+    };
+    const tooltipCursor = {
+        fill: "var(--color-border)",
+        stroke: "var(--color-border)",
+    };
 
     let chart = (
         <BarChart data={props.data}>
             <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
             <XAxis dataKey="continent" tick={axisColor} />
             <YAxis tick={axisColor} tickFormatter={formatMillions} width={70} />
-            <Tooltip formatter={formatPopulation} />
+            <Tooltip
+                formatter={formatPopulation}
+                contentStyle={tooltipStyle}
+                cursor={tooltipCursor}
+            />
             <Bar dataKey="population" name="Population" fill="var(--color-primary)" />
         </BarChart>
     );
@@ -39,7 +52,11 @@ function PopulationChart(props) {
                 <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
                 <XAxis dataKey="continent" tick={axisColor} />
                 <YAxis tick={axisColor} tickFormatter={formatMillions} width={70} />
-                <Tooltip formatter={formatPopulation} />
+                <Tooltip
+                    formatter={formatPopulation}
+                    contentStyle={tooltipStyle}
+                    cursor={tooltipCursor}
+                />
                 <Line
                     dataKey="population"
                     name="Population"

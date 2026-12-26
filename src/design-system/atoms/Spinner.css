@@ -2,7 +2,7 @@
   display: inline-block;
   border: var(--border-width-strong) solid var(--color-border);
   border-top-color: var(--color-primary);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   animation: ds-spin var(--duration-spin) linear infinite;
 }
 

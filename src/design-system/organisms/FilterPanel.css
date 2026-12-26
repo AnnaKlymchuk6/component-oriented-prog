@@ -9,3 +9,7 @@
 .ds-filter-panel-fields {
   margin-bottom: var(--space-3);
 }
+
+.ds-filter-panel-fields .ds-form-field:last-child {
+  margin-bottom: 0;
+}

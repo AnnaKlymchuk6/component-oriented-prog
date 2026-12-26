@@ -13,9 +13,51 @@ function DataTable(props) {
         rows = props.rows;
     }
 
-    if (rows.length === 0) {
+    let emptySpan = columns.length;
+
+    if (emptySpan === 0) {
+        emptySpan = 1;
+    }
+
+    let body = rows.map(function (row) {
+        const cells = [];
+
+        columns.forEach(function (column) {
+            cells.push({
+                key: column.key,
+                value: row[column.key],
+            });
+        });
+
+        function handleClick() {
+            if (props.onRowClick) {
+                props.onRowClick(row);
+            }
+        }
+
+        let clickable = false;
+
+        if (props.onRowClick) {
+            clickable = true;
+        }
+
         return (
-            <p className="ds-data-table-empty">{props.emptyText}</p>
+            <TableRow
+                key={row.id}
+                cells={cells}
+                clickable={clickable}
+                onClick={handleClick}
+            />
+        );
+    });
+
+    if (rows.length === 0) {
+        body = (
+            <tr>
+                <td className="ds-data-table-empty" colSpan={emptySpan}>
+                    {props.emptyText}
+                </td>
+            </tr>
         );
     }
 
@@ -32,37 +74,7 @@ function DataTable(props) {
                     </tr>
                 </thead>
                 <tbody>
-                    {rows.map(function (row) {
-                        const cells = [];
-
-                        columns.forEach(function (column) {
-                            cells.push({
-                                key: column.key,
-                                value: row[column.key],
-                            });
-                        });
-
-                        function handleClick() {
-                            if (props.onRowClick) {
-                                props.onRowClick(row);
-                            }
-                        }
-
-                        let clickable = false;
-
-                        if (props.onRowClick) {
-                            clickable = true;
-                        }
-
-                        return (
-                            <TableRow
-                                key={row.id}
-                                cells={cells}
-                                clickable={clickable}
-                                onClick={handleClick}
-                            />
-                        );
-                    })}
+                    {body}
                 </tbody>
             </table>
         </div>

@@ -82,7 +82,6 @@ function CountriesTable(props) {
                     <FormField label="Sort by" htmlFor="sort-field">
                         <Select
                             id="sort-field"
-                            size="sm"
                             value={props.sortField}
                             options={sortOptions}
                             onChange={handleFieldChange}

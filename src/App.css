@@ -17,12 +17,14 @@
 .page {
   max-width: var(--layout-page-max);
   margin: 0 auto;
+  min-width: 0;
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--space-4);
   margin-bottom: var(--space-5);
 }
@@ -49,6 +51,10 @@ h1 {
   gap: var(--space-4);
   margin-top: var(--space-4);
   align-items: start;
+}
+
+.dashboard > * {
+  min-width: 0;
 }
 
 .widgets {

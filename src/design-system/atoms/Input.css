@@ -15,16 +15,28 @@
 }
 
 .ds-input-md {
+  min-height: var(--size-control-md);
   padding: var(--space-2) var(--space-3);
   font-size: var(--font-size-md);
 }
 
-.ds-input:hover {
+.ds-input:hover,
+.ds-input:focus {
   border-color: var(--color-primary);
 }
 
-.ds-input-invalid {
+.ds-input:focus {
+  outline: var(--border-width-strong) solid var(--color-primary);
+}
+
+.ds-input-invalid,
+.ds-input-invalid:hover,
+.ds-input-invalid:focus {
   border-color: var(--color-danger);
+}
+
+.ds-input-invalid:focus {
+  outline-color: var(--color-danger);
 }
 
 .ds-input:disabled {
@@ -32,6 +44,7 @@
   cursor: default;
 }
 
-.ds-input:disabled:hover {
+.ds-input:disabled:hover,
+.ds-input:disabled:focus {
   border-color: var(--color-border);
 }

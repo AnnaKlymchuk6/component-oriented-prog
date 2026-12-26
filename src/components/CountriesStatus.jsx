@@ -26,14 +26,6 @@ function CountriesStatus(props) {
         );
     }
 
-    if (props.countries.length === 0) {
-        return (
-            <Card>
-                <p>No countries</p>
-            </Card>
-        );
-    }
-
     return (
         <CountriesTable
             countries={props.countries}

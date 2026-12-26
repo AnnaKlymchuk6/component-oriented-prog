@@ -16,12 +16,18 @@
 }
 
 .ds-select-md {
+  min-height: var(--size-control-md);
   padding: var(--space-2) var(--space-3);
   font-size: var(--font-size-md);
 }
 
-.ds-select:hover {
+.ds-select:hover,
+.ds-select:focus {
   border-color: var(--color-primary);
+}
+
+.ds-select:focus {
+  outline: var(--border-width-strong) solid var(--color-primary);
 }
 
 .ds-select:disabled {
@@ -29,6 +35,7 @@
   cursor: default;
 }
 
-.ds-select:disabled:hover {
+.ds-select:disabled:hover,
+.ds-select:disabled:focus {
   border-color: var(--color-border);
 }

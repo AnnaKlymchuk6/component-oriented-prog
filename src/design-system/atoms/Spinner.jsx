@@ -10,7 +10,7 @@ function Spinner(props) {
     }
 
     return (
-        <span className={className}></span>
+        <span className={className} role="status" aria-label="Loading"></span>
     );
 }
 

@@ -9,3 +9,7 @@
 .ds-table-row-clickable {
   cursor: pointer;
 }
+
+.ds-table-row-clickable:hover td {
+  background: var(--color-bg);
+}
